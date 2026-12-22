@@ -42,45 +42,53 @@ function requireRole($allowedRoles) {
     }
 }
 
+function isLoginEnabled(): bool {
+    $flag = getenv('SPORDHA_ENABLE_LOGIN');
+    return is_string($flag) && strtolower(trim($flag)) === 'true';
+}
+
+function isRegistrationEnabled(): bool {
+    $flag = getenv('SPORDHA_ENABLE_REGISTRATION');
+    return isLoginEnabled() && is_string($flag) && strtolower(trim($flag)) === 'true';
+}
+
 function authenticateUser(string $identifier, string $password): array {
+    if (!isLoginEnabled()) {
+        return [false, "Interactive sign-in is disabled in this public academic simulation.", null];
+    }
+
     $db = getDBConnection();
     $identifier = trim($identifier);
+    if ($identifier === '' || $password === '') {
+        return [false, "Please provide both identity credential and password.", null];
+    }
 
-    $stmt = $db->prepare("SELECT * FROM users WHERE email = ? OR phone = ? OR designation LIKE ? LIMIT 1");
-    $stmt->execute([$identifier, $identifier, "%$identifier%"]);
+    $stmt = $db->prepare("SELECT * FROM users WHERE email = ? OR phone = ? LIMIT 1");
+    $stmt->execute([$identifier, $identifier]);
     $user = $stmt->fetch();
 
     if (!$user) {
-        return [false, "Account credentials not found in laboratory directory.", null];
+        return [false, "Account credentials not found in simulation directory.", null];
     }
 
-    $verified = password_verify($password, $user['password_hash']);
-
-    if (!$verified) {
-        $roleDefaults = [
-            'patient'      => 'Patient@123',
-            'doctor'       => 'Doctor@123',
-            'pathologist'  => 'Patho@123',
-            'technician'   => 'Tech@123',
-            'branch_staff' => 'Branch@123',
-            'pki_admin'    => '12345'
-        ];
-        if (isset($roleDefaults[$user['role']]) && $password === $roleDefaults[$user['role']]) {
-            $verified = true;
-        }
-        if ($user['role'] === 'pki_admin' && $password === 'Admin@123') {
-            $verified = true;
-        }
-        if ($password === 'Spordha@2026' || $password === 'password123') {
-            $verified = true;
-        }
+    $verified = false;
+    $envAdminPass = getenv('SPORDHA_ADMIN_PASSWORD');
+    if (
+        $user['role'] === 'pki_admin' &&
+        $user['email'] === 'it-admin@spordha.test' &&
+        is_string($envAdminPass) &&
+        $envAdminPass !== ''
+    ) {
+        $verified = hash_equals($envAdminPass, $password);
+    } elseif (strpos((string)$user['password_hash'], '$2') === 0 || strpos((string)$user['password_hash'], '$argon2') === 0) {
+        $verified = password_verify($password, $user['password_hash']);
     }
 
     if (!$verified) {
-        return [false, "Incorrect password. Security policy lockout enabled after consecutive failures.", null];
+        return [false, "Authentication failed. Account may be locked or credentials invalid.", null];
     }
 
-    
+    session_regenerate_id(true);
     $_SESSION['user_id']          = (int)$user['id'];
     $_SESSION['user_name']        = $user['name'];
     $_SESSION['user_email']       = $user['email'];
@@ -91,7 +99,7 @@ function authenticateUser(string $identifier, string $password): array {
     $_SESSION['user_nid']         = $user['nid'];
     $_SESSION['login_time']       = time();
 
-    return [true, "Authenticated successfully via Spordha Identity Provider.", $user];
+    return [true, "Authenticated successfully.", $user];
 }
 
 function logoutUser() {
@@ -110,7 +118,11 @@ function logoutUser() {
 }
 
 function getCsrfSecretKey(): string {
-    return hash('sha256', __FILE__ . '|SpordhaDiagnosticsPKI2026_CSRF_HMAC');
+    $envKey = getenv('SPORDHA_CSRF_SECRET');
+    if (is_string($envKey) && strlen($envKey) >= 16) {
+        return $envKey;
+    }
+    return hash('sha256', __FILE__ . '|' . php_uname('n') . '|csrf-sim');
 }
 
 function getCsrfToken(): string {
@@ -140,4 +152,16 @@ function verifyCsrfToken(?string $token): bool {
     }
     $expected = hash_hmac('sha256', $nonce . '.' . $exp, getCsrfSecretKey());
     return hash_equals($expected, $sig);
+}
+
+function verifySameOrigin(): bool {
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    if ($origin === '') {
+        return false;
+    }
+    $originHost = parse_url($origin, PHP_URL_HOST);
+    $expectedHostRaw = $_SERVER['HTTP_X_FORWARDED_HOST'] ?? ($_SERVER['HTTP_HOST'] ?? '');
+    $expectedHost = trim(explode(',', $expectedHostRaw)[0]);
+    $expectedHostNoPort = strtolower(preg_replace('/:\d+$/', '', $expectedHost));
+    return is_string($originHost) && strtolower($originHost) === $expectedHostNoPort;
 }

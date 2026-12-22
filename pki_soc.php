@@ -149,14 +149,18 @@ require_once __DIR__ . '/includes/header.php';
                 </td>
                 <td>
                   <?php if ($c['cert_type'] !== 'root_ca'): ?>
-                    <?php if ($c['status'] === 'VALID'): ?>
-                      <button onclick="toggleCertRevocation(<?php echo $c['id']; ?>, 'revoke')" class="btn btn-outline-dark btn-sm" style="color: #991b1b; border-color: #fca5a5;">
-                        Revoke (CRL)
-                      </button>
+                    <?php if ($user && ($user['role'] ?? '') === 'pki_admin'): ?>
+                      <?php if ($c['status'] === 'VALID'): ?>
+                        <button onclick="toggleCertRevocation(<?php echo (int)$c['id']; ?>, 'revoke')" class="btn btn-outline-dark btn-sm" style="color: #991b1b; border-color: #fca5a5;">
+                          Revoke (CRL)
+                        </button>
+                      <?php else: ?>
+                        <button onclick="toggleCertRevocation(<?php echo (int)$c['id']; ?>, 'reinstate')" class="btn btn-secondary btn-sm">
+                          Reinstate
+                        </button>
+                      <?php endif; ?>
                     <?php else: ?>
-                      <button onclick="toggleCertRevocation(<?php echo $c['id']; ?>, 'reinstate')" class="btn btn-secondary btn-sm">
-                        Reinstate
-                      </button>
+                      <span style="font-size: 0.75rem; color: var(--color-gray-mid);">Read-Only (Admin Only)</span>
                     <?php endif; ?>
                   <?php else: ?>
                     <span style="font-size: 0.75rem; color: var(--color-gray-mid);">Root Protected</span>

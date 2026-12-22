@@ -1,7 +1,8 @@
 <?php
 // Md Shabbir Mia
 
-define('DB_DRIVER', 'sqlite'); 
+// Academic Simulation Only — Uses synthetic sample data stored outside the repository tree.
+define('DB_DRIVER', 'sqlite');
 
 define('DB_HOST', '127.0.0.1');
 define('DB_PORT', '3306');
@@ -9,7 +10,10 @@ define('DB_NAME', 'spordha_diagnostics');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 
-define('SQLITE_FILE', __DIR__ . '/../database/spordha.db');
+$envSqlitePath = getenv('SQLITE_PATH');
+define('SQLITE_FILE', ($envSqlitePath !== false && trim($envSqlitePath) !== '')
+    ? trim($envSqlitePath)
+    : sys_get_temp_dir() . '/spordha_synthetic_sim.db');
 
 function getDBConnection() {
     static $pdo = null;
@@ -202,42 +206,35 @@ function seedInitialData(PDO $pdo) {
         $stmt->execute($b);
     }
 
-    
-    $passPatient = password_hash('Patient@123', PASSWORD_BCRYPT);
-    $passDoctor = password_hash('Doctor@123', PASSWORD_BCRYPT);
-    $passPatho = password_hash('Patho@123', PASSWORD_BCRYPT);
-    $passTech = password_hash('Tech@123', PASSWORD_BCRYPT);
-    $passBranch = password_hash('Branch@123', PASSWORD_BCRYPT);
-    $passAdmin = password_hash('12345', PASSWORD_BCRYPT);
-    $passFahim = password_hash('Fahim@123', PASSWORD_BCRYPT);
+    // Synthetic accounts are locked by default (no usable hardcoded passwords).
+    $lockedHash = '!LOCKED!' . bin2hex(random_bytes(24));
 
-    
     $users = [
         
-        ['Md Shabbir Mia', 'it-admin@spordha.test', $passAdmin, 'pki_admin', '+880 1700 000001', '19951234567890', 1, 'Senior PKI Administrator'],
-        ['Abrar Tanvir', 'it-officer2@spordha.test', $passAdmin, 'pki_admin', '+880 1700 000002', '19961234567891', 1, 'Systems & Security Officer'],
+        ['Synthetic PKI Admin', 'it-admin@spordha.test', $lockedHash, 'pki_admin', '+880 1700 000001', '19950000000001', 1, 'Senior PKI Administrator (Synthetic)'],
+        ['Synthetic Security Officer', 'it-officer2@spordha.test', $lockedHash, 'pki_admin', '+880 1700 000002', '19960000000002', 1, 'Systems & Security Officer (Synthetic)'],
 
         
-        ['Dr. Nazmul Huda', 'pathologist@spordha.test', $passPatho, 'pathologist', '+880 1711 223344', '19801234567892', 1, 'Head of Clinical Pathology (MD)'],
-        ['Dr. Farah Sharmin', 'pathologist2@spordha.test', $passPatho, 'pathologist', '+880 1711 223345', '19841234567893', 1, 'Consultant Hematologist (FCPS)'],
+        ['Dr. Nazmul Huda (Fictional)', 'pathologist@spordha.test', $lockedHash, 'pathologist', '+880 1711 223344', '19800000000003', 1, 'Head of Clinical Pathology (MD)'],
+        ['Dr. Farah Sharmin (Fictional)', 'pathologist2@spordha.test', $lockedHash, 'pathologist', '+880 1711 223345', '19840000000004', 1, 'Consultant Hematologist (FCPS)'],
 
         
-        ['Sabbir Hasan', 'tech@spordha.test', $passTech, 'technician', '+880 1722 334455', '19981234567894', 1, 'Senior Medical Laboratory Technologist'],
-        ['Nusrat Jahan', 'tech.mirpur@spordha.test', $passTech, 'technician', '+880 1722 334456', '19991234567895', 4, 'Lab Technologist - Mirpur'],
+        ['Sabbir Hasan (Fictional)', 'tech@spordha.test', $lockedHash, 'technician', '+880 1722 334455', '19980000000005', 1, 'Senior Medical Laboratory Technologist'],
+        ['Nusrat Jahan (Fictional)', 'tech.mirpur@spordha.test', $lockedHash, 'technician', '+880 1722 334456', '19990000000006', 4, 'Lab Technologist - Mirpur'],
 
         
-        ['Dr. Rezaul Karim', 'doctor.karim@spordha.test', $passDoctor, 'doctor', '+880 1733 445566', '19751234567896', 1, 'Associate Professor, Medicine (FCPS)'],
-        ['Dr. Shamima Akhter', 'doctor.shamima@spordha.test', $passDoctor, 'doctor', '+880 1733 445567', '19821234567897', 2, 'Consultant Cardiologist (MD)'],
+        ['Dr. Rezaul Karim (Fictional)', 'doctor.karim@spordha.test', $lockedHash, 'doctor', '+880 1733 445566', '19750000000007', 1, 'Associate Professor, Medicine (FCPS)'],
+        ['Dr. Shamima Akhter (Fictional)', 'doctor.shamima@spordha.test', $lockedHash, 'doctor', '+880 1733 445567', '19820000000008', 2, 'Consultant Cardiologist (MD)'],
 
         
-        ['Rafiqul Islam', 'branch.dhanmondi@spordha.test', $passBranch, 'branch_staff', '+880 1744 556677', '19921234567898', 2, 'Branch In-Charge - Dhanmondi'],
-        ['Tahmina Chowdhury', 'branch.uttara@spordha.test', $passBranch, 'branch_staff', '+880 1744 556678', '19931234567899', 3, 'Senior Reception Officer - Uttara'],
+        ['Rafiqul Islam (Fictional)', 'branch.dhanmondi@spordha.test', $lockedHash, 'branch_staff', '+880 1744 556677', '19920000000009', 2, 'Branch In-Charge - Dhanmondi'],
+        ['Tahmina Chowdhury (Fictional)', 'branch.uttara@spordha.test', $lockedHash, 'branch_staff', '+880 1744 556678', '19930000000010', 3, 'Senior Reception Officer - Uttara'],
 
         
-        ['Tanvir Ahmed', 'patient@spordha.test', $passPatient, 'patient', '+880 1755 667788', '19942619851234', 2, 'Corporate Employee (Patient ID: P-10024)'],
-        ['Begum Rokeya', 'rokeya@spordha.test', $passPatient, 'patient', '+880 1755 667789', '19652619851235', 3, 'Outpatient (Patient ID: P-10025)'],
-        ['Kazi Mahmudul Hasan', 'mahmud@spordha.test', $passPatient, 'patient', '+880 1755 667790', '19892619851236', 1, 'Corporate Health Check (Patient ID: P-10026)'],
-        ['Fahim Ahmed', 'fahim.ahmed@spordha.test', $passFahim, 'patient', '+880 1755 667791', '19912619851237', 1, 'Corporate Employee (Patient ID: P-10027)']
+        ['Tanvir Ahmed (Synthetic)', 'patient@spordha.test', $lockedHash, 'patient', '+880 1755 667788', '19940000000011', 2, 'Sample Patient (ID: P-10024)'],
+        ['Begum Rokeya (Synthetic)', 'rokeya@spordha.test', $lockedHash, 'patient', '+880 1755 667789', '19650000000012', 3, 'Sample Patient (ID: P-10025)'],
+        ['Kazi Mahmudul Hasan (Synthetic)', 'mahmud@spordha.test', $lockedHash, 'patient', '+880 1755 667790', '19890000000013', 1, 'Sample Patient (ID: P-10026)'],
+        ['Fahim Ahmed (Synthetic)', 'fahim.ahmed@spordha.test', $lockedHash, 'patient', '+880 1755 667791', '19910000000014', 1, 'Sample Patient (ID: P-10027)']
     ];
     $stmt = $pdo->prepare("INSERT OR IGNORE INTO users (name, email, password_hash, role, phone, nid, branch_id, designation) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
     foreach ($users as $u) {
@@ -358,81 +355,95 @@ function seedInitialData(PDO $pdo) {
     }
 
     
+    $canonicalRawHash = function(string $uid, string $testName, string $specimen, string $summary, string $details, int $pathoId): string {
+        $payload = "Spordha Diagnostics Ltd | Report UID: " . $uid .
+            " | Test: " . $testName .
+            " | Specimen: " . $specimen .
+            " | Summary: " . $summary .
+            " | Details: " . $details .
+            " | SignedBy Pathologist ID: " . $pathoId;
+        return hash('sha256', $payload);
+    };
+
+    $r1Details = json_encode([
+        'Dengue NS1 Antigen' => ['value' => 'Negative', 'unit' => 'Index', 'ref' => 'Negative (<0.9)'],
+        'Platelet Count' => ['value' => '245,000', 'unit' => '/cumm', 'ref' => '150,000 - 450,000'],
+        'Hemoglobin (Hb)' => ['value' => '14.8', 'unit' => 'g/dL', 'ref' => '13.0 - 17.0'],
+        'Total Leucocyte Count (TLC)' => ['value' => '6,800', 'unit' => '/cumm', 'ref' => '4,000 - 11,000']
+    ]);
+    $r2Details = json_encode([
+        'Fasting Blood Glucose' => ['value' => '5.8', 'unit' => 'mmol/L', 'ref' => '4.1 - 5.9'],
+        'Total Cholesterol' => ['value' => '218', 'unit' => 'mg/dL', 'ref' => '< 200 Desirable'],
+        'Triglycerides' => ['value' => '165', 'unit' => 'mg/dL', 'ref' => '< 150 Normal'],
+        'HDL Cholesterol' => ['value' => '48', 'unit' => 'mg/dL', 'ref' => '> 40 Normal'],
+        'LDL Cholesterol' => ['value' => '137', 'unit' => 'mg/dL', 'ref' => '< 100 Optimal']
+    ]);
+    $r3Details = json_encode([
+        'Hemoglobin' => ['value' => '15.2', 'unit' => 'g/dL', 'ref' => '13.5 - 17.5'],
+        'ESR (Westergren)' => ['value' => '12', 'unit' => 'mm in 1st hr', 'ref' => '0 - 15'],
+        'RBC Count' => ['value' => '5.1', 'unit' => 'mil/uL', 'ref' => '4.5 - 5.9'],
+        'Neutrophils' => ['value' => '62', 'unit' => '%', 'ref' => '40 - 75'],
+        'Lymphocytes' => ['value' => '30', 'unit' => '%', 'ref' => '20 - 45']
+    ]);
+
     $reports = [
         [
             'SPD-2026-90412',
-            11, 
-            7,  
-            3,  
-            2,  
+            11,
+            7,
+            3,
+            2,
             'Dengue NS1 Antigen & Platelet Count',
             'Serology & Hematology',
             'Blood (Serum & EDTA)',
             'Negative',
-            json_encode([
-                'Dengue NS1 Antigen' => ['value' => 'Negative', 'unit' => 'Index', 'ref' => 'Negative (<0.9)'],
-                'Platelet Count' => ['value' => '245,000', 'unit' => '/cumm', 'ref' => '150,000 - 450,000'],
-                'Hemoglobin (Hb)' => ['value' => '14.8', 'unit' => 'g/dL', 'ref' => '13.0 - 17.0'],
-                'Total Leucocyte Count (TLC)' => ['value' => '6,800', 'unit' => '/cumm', 'ref' => '4,000 - 11,000']
-            ]),
+            $r1Details,
             'Dengue NS1: Negative; Platelets: Normal range.',
             'approved_signed',
             0,
-            hash('sha256', 'Spordha Diagnostics Ltd - Patient: Tanvir Ahmed, Test: Dengue NS1, Result: Negative - Verified OK by Dr. Nazmul Huda'),
-            hash('sha256', 'Patient: Tanvir Ahmed, Test: Dengue NS1, Result: Negative'),
+            hash('sha256', 'Spordha Diagnostics Ltd - Synthetic Sample: Dengue NS1 Negative - Verified OK'),
+            $canonicalRawHash('SPD-2026-90412', 'Dengue NS1 Antigen & Platelet Count', 'Blood (Serum & EDTA)', 'Negative', $r1Details, 3),
             '2026-11-09 05:30:00'
         ],
         [
             'SPD-2026-90413',
-            12, 
-            8,  
-            3,  
-            3,  
+            12,
+            8,
+            3,
+            3,
             'Comprehensive Lipid Profile & Fasting Blood Sugar',
             'Clinical Biochemistry',
             'Blood (Fluoride & Serum)',
             'Borderline High Cholesterol',
-            json_encode([
-                'Fasting Blood Glucose' => ['value' => '5.8', 'unit' => 'mmol/L', 'ref' => '4.1 - 5.9'],
-                'Total Cholesterol' => ['value' => '218', 'unit' => 'mg/dL', 'ref' => '< 200 Desirable'],
-                'Triglycerides' => ['value' => '165', 'unit' => 'mg/dL', 'ref' => '< 150 Normal'],
-                'HDL Cholesterol' => ['value' => '48', 'unit' => 'mg/dL', 'ref' => '> 40 Normal'],
-                'LDL Cholesterol' => ['value' => '137', 'unit' => 'mg/dL', 'ref' => '< 100 Optimal']
-            ]),
+            $r2Details,
             'Lipid parameters indicate mild dyslipidemia. Dietary modification advised.',
             'approved_signed',
             0,
-            hash('sha256', 'Spordha Diagnostics Ltd - Patient: Begum Rokeya, Test: Lipid Profile, Result: Borderline - Verified OK'),
-            hash('sha256', 'Patient: Begum Rokeya, Test: Lipid Profile, Result: Borderline'),
+            hash('sha256', 'Spordha Diagnostics Ltd - Synthetic Sample: Lipid Profile Borderline - Verified OK'),
+            $canonicalRawHash('SPD-2026-90413', 'Comprehensive Lipid Profile & Fasting Blood Sugar', 'Blood (Fluoride & Serum)', 'Borderline High Cholesterol', $r2Details, 3),
             '2026-11-09 06:15:00'
         ],
         [
             'SPD-2026-90414',
-            13, 
-            7,  
-            4,  
-            1,  
+            13,
+            7,
+            4,
+            1,
             'Complete Blood Count (CBC) with ESR',
             'Hematology',
             'Whole Blood (EDTA)',
             'Normal Hemogram',
-            json_encode([
-                'Hemoglobin' => ['value' => '15.2', 'unit' => 'g/dL', 'ref' => '13.5 - 17.5'],
-                'ESR (Westergren)' => ['value' => '12', 'unit' => 'mm in 1st hr', 'ref' => '0 - 15'],
-                'RBC Count' => ['value' => '5.1', 'unit' => 'mil/uL', 'ref' => '4.5 - 5.9'],
-                'Neutrophils' => ['value' => '62', 'unit' => '%', 'ref' => '40 - 75'],
-                'Lymphocytes' => ['value' => '30', 'unit' => '%', 'ref' => '20 - 45']
-            ]),
+            $r3Details,
             'Hemogram within physiological biological reference intervals.',
             'approved_signed',
             0,
-            hash('sha256', 'Spordha Diagnostics Ltd - Patient: Kazi Mahmudul Hasan, Test: CBC, Result: Normal - Verified OK'),
-            hash('sha256', 'Patient: Kazi Mahmudul Hasan, Test: CBC, Result: Normal'),
+            hash('sha256', 'Spordha Diagnostics Ltd - Synthetic Sample: CBC Normal - Verified OK'),
+            $canonicalRawHash('SPD-2026-90414', 'Complete Blood Count (CBC) with ESR', 'Whole Blood (EDTA)', 'Normal Hemogram', $r3Details, 4),
             '2026-11-09 07:00:00'
         ],
         [
-            'SPD-2026-90499', 
-            11, 
+            'SPD-2026-90499',
+            11,
             7,
             3,
             2,

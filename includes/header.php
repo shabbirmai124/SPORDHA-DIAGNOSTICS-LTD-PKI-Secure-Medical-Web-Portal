@@ -19,6 +19,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?php echo isset($pageTitle) ? htmlspecialchars($pageTitle) . ' | ' : ''; ?>Spordha Diagnostics Ltd. — PKI & Secure Communication Portal</title>
 
+  <meta name="csrf-token" content="<?php echo htmlspecialchars(getCsrfToken()); ?>">
   <link rel="icon" type="image/svg+xml" href="assets1/favicon.svg">
   <meta name="theme-color" content="#09090b">
 
@@ -38,15 +39,13 @@ $currentPage = basename($_SERVER['PHP_SELF']);
   
   <aside class="security-top-banner">
     <div class="container">
-      <div style="display: flex; align-items: center; gap: 0.75rem;">
-        <span style="font-weight: 700; color: #ffffff; letter-spacing: 0.5px;">SECURITY STATUS:</span>
-        <span>Isolated Lab (.spordha.test)</span>
+      <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <span style="font-weight: 800; color: #fde68a; letter-spacing: 0.5px;">ACADEMIC SIMULATION ONLY:</span>
+        <span>Fictional CSE487 Course Project (<code>.spordha.test</code>) — Not a Real Medical Laboratory • Synthetic Data Only</span>
       </div>
       <ul class="security-badges-list">
-        <li><span class="sec-pill" title="Root CA key is kept offline and powered off except during key signing ceremonies"><span class="dot offline"></span> Root CA: Offline</span></li>
-        <li><span class="sec-pill" title="Online Issuing CA validates all leaf certificate requests"><span class="dot"></span> Issuing CA: Online</span></li>
-        <li><span class="sec-pill" title="Enforcing TLS 1.3 with AES-256-GCM and HSTS max-age=31536000"><span class="dot"></span> TLS 1.3 / HSTS</span></li>
-        <li><span class="sec-pill" title="Mandatory mutual TLS (mTLS) client certificate authentication for branch uploads"><span class="dot"></span> Branch mTLS: Enforced</span></li>
+        <li><span class="sec-pill" title="All records are fictional academic examples"><span class="dot offline"></span> Synthetic Data</span></li>
+        <li><span class="sec-pill" title="Public demo login is disabled by default"><span class="dot"></span> Public Login: Locked</span></li>
       </ul>
     </div>
   </aside>
@@ -90,11 +89,13 @@ $currentPage = basename($_SERVER['PHP_SELF']);
             </div>
           <?php else: ?>
             <a href="verify.php" class="btn btn-secondary btn-sm" style="display: none;" id="quickVerifyBtn">Quick Verify</a>
-            <a href="register.php" class="btn btn-secondary btn-sm">
-              <span>Register</span>
-            </a>
+            <?php if (isRegistrationEnabled()): ?>
+              <a href="register.php" class="btn btn-secondary btn-sm">
+                <span>Register</span>
+              </a>
+            <?php endif; ?>
             <a href="login.php" class="btn btn-primary btn-sm">
-              <span>Sign In</span>
+              <span><?php echo isLoginEnabled() ? 'Sign In' : 'Sign In (Locked)'; ?></span>
             </a>
           <?php endif; ?>
 

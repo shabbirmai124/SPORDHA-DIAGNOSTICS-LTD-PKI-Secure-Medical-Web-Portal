@@ -205,10 +205,15 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 function toggleCertRevocation(certId, action) {
+  const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+  const csrfToken = csrfMeta ? csrfMeta.getAttribute('content') : '';
   fetch('api/revoke_cert.php', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ cert_id: certId, action: action })
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRF-Token': csrfToken
+    },
+    body: JSON.stringify({ cert_id: certId, action: action, csrf_token: csrfToken })
   })
   .then(res => res.json())
   .then(data => {

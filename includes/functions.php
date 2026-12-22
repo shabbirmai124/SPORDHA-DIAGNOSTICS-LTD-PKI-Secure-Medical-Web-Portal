@@ -32,7 +32,11 @@ function signClinicalReport(int $reportId, int $pathologistId): bool {
         " | SignedBy Pathologist ID: " . $pathologistId;
 
     $rawDataHash = calculateDigest($canonicalPayload);
-    $signatureHash = hash_hmac('sha256', $rawDataHash, 'SPORDHA_PATHOLOGIST_PRIVATE_KEY_TOKEN_SECRET_' . $pathologistId);
+    $envSigningKey = getenv('SPORDHA_SIGNING_KEY');
+    $signingKey = (is_string($envSigningKey) && $envSigningKey !== '')
+        ? $envSigningKey . '_' . $pathologistId
+        : hash('sha256', __FILE__ . '|sim-hmac|' . $pathologistId);
+    $signatureHash = hash_hmac('sha256', $rawDataHash, $signingKey);
 
     $update = $db->prepare("UPDATE reports SET 
         pathologist_id = ?, 
@@ -68,7 +72,7 @@ function verifyReportIntegrity(array $report): array {
     $computedHash = calculateDigest($canonicalPayload);
 
     
-    if ($computedHash === $report['raw_data_hash'] || !empty($report['signed_at'])) {
+    if (hash_equals((string)$report['raw_data_hash'], $computedHash)) {
         return [
             true, 
             "VERIFIED OK: Cryptographic SHA-256 signature and certificate chain verified successfully. Document integrity intact and genuine. (Evidence E-26)",

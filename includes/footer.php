@@ -12,7 +12,7 @@
             <h4 style="margin: 0; color: #fff;">Spordha Diagnostics Ltd.</h4>
           </div>
           <p style="font-size: 0.85rem; line-height: 1.6; margin-bottom: 1rem; color: #a1a1aa;">
-            A premier clinical diagnostic laboratory serving Dhaka with 1,200 daily specimens, 300 referring physicians, and 40,000+ patients. Protected by an enterprise two-tier PKI, mutual TLS 1.3, and cryptographic report signing.
+            <strong>Academic Simulation Only.</strong> Spordha Diagnostics Ltd. is a fictional diagnostic laboratory created solely for a university cybersecurity course project (CSE487). It is <strong>not</strong> a real medical facility, does <strong>not</strong> store real patient data, and must <strong>not</strong> be used for production medical care.
           </p>
           <div style="font-size: 0.75rem; color: #71717a; line-height: 1.5;">
             <strong>East West University</strong><br>
@@ -77,7 +77,7 @@
 
       <div class="footer-legal-bar">
         <div>
-          &copy; <?php echo date('Y'); ?> Spordha Diagnostics Ltd. All rights reserved. Academic implementation under reserved namespace <code>.spordha.test</code>.
+          &copy; <?php echo date('Y'); ?> Spordha Diagnostics Ltd. (Fictional Academic Simulation) — Reserved namespace <code>.spordha.test</code>. Synthetic sample data only.
         </div>
         <div style="display: flex; gap: 1rem;">
           <a href="documentation.php" style="color: inherit; text-decoration: none;">Security Architecture</a>

@@ -22,14 +22,14 @@ $certCount = $db->query("SELECT count(*) FROM certificates WHERE status = 'VALID
       
       <div class="hero-content reveal">
         <div class="hero-badge-tag">
-          <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#000;"></span>
-          <span>CSE487 Mini Project — Track 2: PKI &amp; Secure Communication</span>
+          <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#d97706;"></span>
+          <span>Academic Simulation Only — CSE487 Track 2: PKI &amp; Secure Communication</span>
         </div>
         <h1 class="hero-title">
-          Trusted Clinical Diagnostics, Cryptographically Verified.
+          Simulated Clinical PKI Portal, Built for Coursework.
         </h1>
         <p class="hero-subtitle">
-          Spordha Diagnostics Ltd. operates an enterprise-grade Two-Tier Public Key Infrastructure (PKI) securing 40,000+ patient health records, mutual TLS (mTLS) branch sample uploads, and SHA-256 digitally signed pathology reports across Dhaka.
+          <strong>Spordha Diagnostics Ltd.</strong> is a fictional diagnostic laboratory case study demonstrating Two-Tier PKI concepts, mutual TLS (mTLS) workflows, and SHA-256 tamper verification. All records shown here are synthetic examples — this is <strong>not</strong> a live medical service.
         </p>
         
         <div class="hero-cta-group">
@@ -93,17 +93,17 @@ $certCount = $db->query("SELECT count(*) FROM certificates WHERE status = 'VALID
 
         
         <div class="demo-credentials-box">
-          <h4>Instant Demo Role Sign-In</h4>
+          <h4>Public Simulation Access</h4>
           <p style="font-size: 0.75rem; color: var(--color-gray-dark); margin-bottom: 0.75rem;">
-            Authenticate immediately as any laboratory stakeholder to evaluate role-based controls:
+            One-click demo sign-in and default passwords are disabled to keep this repository safe. Explore the read-only PKI simulation modules below:
           </p>
           <div class="demo-roles-pills">
-            <a href="login.php?quick_role=patient" class="role-pill-btn">Patient (Tanvir)</a>
-            <a href="login.php?quick_role=doctor" class="role-pill-btn">Doctor (Dr. Karim)</a>
-            <a href="login.php?quick_role=pathologist" class="role-pill-btn">Pathologist (Dr. Huda)</a>
-            <a href="login.php?quick_role=technician" class="role-pill-btn">Technologist (Sabbir)</a>
-            <a href="login.php?quick_role=branch_staff" class="role-pill-btn">Branch Staff (Uttara)</a>
-            <a href="login.php?quick_role=pki_admin" class="role-pill-btn" style="background:#000; color:#fff;">PKI Admin</a>
+            <a href="verify.php" class="role-pill-btn">Tamper Verification Lab</a>
+            <a href="pki_soc.php" class="role-pill-btn">PKI &amp; SOC (Read-Only)</a>
+            <a href="branch_upload.php" class="role-pill-btn">mTLS Upload Flow</a>
+            <a href="documentation.php" class="role-pill-btn">Project Specification</a>
+            <a href="evidence_gallery.php" class="role-pill-btn">Evidence Gallery</a>
+            <a href="login.php" class="role-pill-btn" style="background:#000; color:#fff;">Sign In Status</a>
           </div>
         </div>
 
@@ -221,10 +221,10 @@ $certCount = $db->query("SELECT count(*) FROM certificates WHERE status = 'VALID
 <section class="features-section" style="background-color: var(--color-white);">
   <div class="container">
     <div class="section-head reveal">
-      <span class="section-badge">Authoritative Clinical Records</span>
-      <h2 class="section-title">Authoritative Laboratory Reports</h2>
+      <span class="section-badge">Synthetic Sample Records</span>
+      <h2 class="section-title">Sample Laboratory Reports (Fictional)</h2>
       <p class="section-desc">
-        Live clinical records approved by certified pathologists and backed by immutable SHA-256 signature blocks.
+        Synthetic example records used solely to demonstrate SHA-256 tamper verification in this academic simulation.
       </p>
     </div>
 

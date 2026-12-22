@@ -1,4 +1,6 @@
--- Md Shabbir Mia
+-- ACADEMIC SIMULATION ONLY — SYNTHETIC SAMPLE DATA ONLY.
+-- Do NOT use this schema or sample data for production medical care or real patient records.
+-- All seeded user accounts are locked with non-usable placeholder password values.
 
 CREATE DATABASE IF NOT EXISTS `spordha_diagnostics` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE `spordha_diagnostics`;
@@ -115,19 +117,19 @@ INSERT INTO `branches` (`name`, `code`, `location`, `phone`, `client_cert_serial
 ('Uttara Sample Collection Branch', 'BR-UTTARA', 'Sector 7, Rabindra Sarani, Uttara, Dhaka', '+880 1812 334455', '5C:12:44:E9:90:F1:03', 'ACTIVE', '10.0.2.15'),
 ('Mirpur Diagnostic Branch', 'BR-MIRPUR', 'Mirpur-10 Circle, Section-6, Dhaka', '+880 1913 667788', '88:4D:23:BA:CC:45:04', 'ACTIVE', '10.0.2.16');
 INSERT INTO `users` (`name`, `email`, `password_hash`, `role`, `phone`, `nid`, `branch_id`, `designation`) VALUES
-('Md. Shabbir Mia', 'it-admin@spordha.test', '$2y$10$vN0o9L9tQdCvyTzH2R.8uOMtT4pW4E3G/L1c77m9Z3m3Q0oD5yQcY', 'pki_admin', '+880 1700 000001', '19951234567890', 1, 'Senior PKI Administrator'),
-('Abrar Tanvir', 'it-officer2@spordha.test', '$2y$10$vN0o9L9tQdCvyTzH2R.8uOMtT4pW4E3G/L1c77m9Z3m3Q0oD5yQcY', 'pki_admin', '+880 1700 000002', '19961234567891', 1, 'Systems & Security Officer'),
-('Dr. Nazmul Huda', 'pathologist@spordha.test', '$2y$10$E5zXjP7Y6B5a9T0aQ8oYeO3Q3m8L7m9Z3m3Q0oD5yQcYxSGp+jbAY', 'pathologist', '+880 1711 223344', '19801234567892', 1, 'Head of Clinical Pathology (MD)'),
-('Dr. Farah Sharmin', 'pathologist2@spordha.test', '$2y$10$E5zXjP7Y6B5a9T0aQ8oYeO3Q3m8L7m9Z3m3Q0oD5yQcYxSGp+jbAY', 'pathologist', '+880 1711 223345', '19841234567893', 1, 'Consultant Hematologist (FCPS)'),
-('Sabbir Hasan', 'tech@spordha.test', '$2y$10$F6zXjP7Y6B5a9T0aQ8oYeO3Q3m8L7m9Z3m3Q0oD5yQcYxSGp+jbAY', 'technician', '+880 1722 334455', '19981234567894', 1, 'Senior Medical Laboratory Technologist'),
-('Nusrat Jahan', 'tech.mirpur@spordha.test', '$2y$10$F6zXjP7Y6B5a9T0aQ8oYeO3Q3m8L7m9Z3m3Q0oD5yQcYxSGp+jbAY', 'technician', '+880 1722 334456', '19991234567895', 4, 'Lab Technologist - Mirpur'),
-('Dr. Rezaul Karim', 'doctor.karim@spordha.test', '$2y$10$G7zXjP7Y6B5a9T0aQ8oYeO3Q3m8L7m9Z3m3Q0oD5yQcYxSGp+jbAY', 'doctor', '+880 1733 445566', '19751234567896', 1, 'Associate Professor, Medicine (FCPS)'),
-('Dr. Shamima Akhter', 'doctor.shamima@spordha.test', '$2y$10$G7zXjP7Y6B5a9T0aQ8oYeO3Q3m8L7m9Z3m3Q0oD5yQcYxSGp+jbAY', 'doctor', '+880 1733 445567', '19821234567897', 2, 'Consultant Cardiologist (MD)'),
-('Rafiqul Islam', 'branch.dhanmondi@spordha.test', '$2y$10$H8zXjP7Y6B5a9T0aQ8oYeO3Q3m8L7m9Z3m3Q0oD5yQcYxSGp+jbAY', 'branch_staff', '+880 1744 556677', '19921234567898', 2, 'Branch In-Charge - Dhanmondi'),
-('Tahmina Chowdhury', 'branch.uttara@spordha.test', '$2y$10$H8zXjP7Y6B5a9T0aQ8oYeO3Q3m8L7m9Z3m3Q0oD5yQcYxSGp+jbAY', 'branch_staff', '+880 1744 556678', '19931234567899', 3, 'Senior Reception Officer - Uttara'),
-('Tanvir Ahmed', 'patient@spordha.test', '$2y$10$J9zXjP7Y6B5a9T0aQ8oYeO3Q3m8L7m9Z3m3Q0oD5yQcYxSGp+jbAY', 'patient', '+880 1755 667788', '19942619851234', 2, 'Corporate Employee (Patient ID: P-10024)'),
-('Begum Rokeya', 'rokeya@spordha.test', '$2y$10$J9zXjP7Y6B5a9T0aQ8oYeO3Q3m8L7m9Z3m3Q0oD5yQcYxSGp+jbAY', 'patient', '+880 1755 667789', '19652619851235', 3, 'Outpatient (Patient ID: P-10025)'),
-('Kazi Mahmudul Hasan', 'mahmud@spordha.test', '$2y$10$J9zXjP7Y6B5a9T0aQ8oYeO3Q3m8L7m9Z3m3Q0oD5yQcYxSGp+jbAY', 'patient', '+880 1755 667790', '19892619851236', 1, 'Corporate Health Check (Patient ID: P-10026)');
+('Synthetic PKI Admin', 'it-admin@spordha.test', '!LOCKED_NO_LOGIN!', 'pki_admin', '+880 1700 000001', '19950000000001', 1, 'Senior PKI Administrator (Synthetic)'),
+('Synthetic Security Officer', 'it-officer2@spordha.test', '!LOCKED_NO_LOGIN!', 'pki_admin', '+880 1700 000002', '19960000000002', 1, 'Systems & Security Officer (Synthetic)'),
+('Dr. Nazmul Huda (Fictional)', 'pathologist@spordha.test', '!LOCKED_NO_LOGIN!', 'pathologist', '+880 1711 223344', '19800000000003', 1, 'Head of Clinical Pathology (MD)'),
+('Dr. Farah Sharmin (Fictional)', 'pathologist2@spordha.test', '!LOCKED_NO_LOGIN!', 'pathologist', '+880 1711 223345', '19840000000004', 1, 'Consultant Hematologist (FCPS)'),
+('Sabbir Hasan (Fictional)', 'tech@spordha.test', '!LOCKED_NO_LOGIN!', 'technician', '+880 1722 334455', '19980000000005', 1, 'Senior Medical Laboratory Technologist'),
+('Nusrat Jahan (Fictional)', 'tech.mirpur@spordha.test', '!LOCKED_NO_LOGIN!', 'technician', '+880 1722 334456', '19990000000006', 4, 'Lab Technologist - Mirpur'),
+('Dr. Rezaul Karim (Fictional)', 'doctor.karim@spordha.test', '!LOCKED_NO_LOGIN!', 'doctor', '+880 1733 445566', '19750000000007', 1, 'Associate Professor, Medicine (FCPS)'),
+('Dr. Shamima Akhter (Fictional)', 'doctor.shamima@spordha.test', '!LOCKED_NO_LOGIN!', 'doctor', '+880 1733 445567', '19820000000008', 2, 'Consultant Cardiologist (MD)'),
+('Rafiqul Islam (Fictional)', 'branch.dhanmondi@spordha.test', '!LOCKED_NO_LOGIN!', 'branch_staff', '+880 1744 556677', '19920000000009', 2, 'Branch In-Charge - Dhanmondi'),
+('Tahmina Chowdhury (Fictional)', 'branch.uttara@spordha.test', '!LOCKED_NO_LOGIN!', 'branch_staff', '+880 1744 556678', '19930000000010', 3, 'Senior Reception Officer - Uttara'),
+('Tanvir Ahmed (Synthetic)', 'patient@spordha.test', '!LOCKED_NO_LOGIN!', 'patient', '+880 1755 667788', '19940000000011', 2, 'Sample Patient (Patient ID: P-10024)'),
+('Begum Rokeya (Synthetic)', 'rokeya@spordha.test', '!LOCKED_NO_LOGIN!', 'patient', '+880 1755 667789', '19650000000012', 3, 'Sample Patient (Patient ID: P-10025)'),
+('Kazi Mahmudul Hasan (Synthetic)', 'mahmud@spordha.test', '!LOCKED_NO_LOGIN!', 'patient', '+880 1755 667790', '19890000000013', 1, 'Sample Patient (Patient ID: P-10026)');
 INSERT INTO `certificates` (`cert_type`, `common_name`, `san`, `serial_number`, `key_algorithm`, `key_size`, `valid_from`, `valid_to`, `status`, `revocation_date`, `revocation_reason`, `fingerprint_sha256`, `cert_path`) VALUES
 ('root_ca', 'Spordha Root CA', 'spordha-root-ca.spordha.test', '00:E1:92:B5:44:AA:21:00', 'RSA-2048', 2048, '2026-11-09 04:00:00', '2036-11-06 04:00:00', 'VALID', NULL, NULL, 'A1:F8:8C:33:91:2E:8D:74:10:9B:EE:CC:54:12:09:88:D1:66:34:77:89:12:34:AA:BB:CC:DD:EE:FF:00:11:22', '/pki/root-ca/root-ca.crt'),
 ('issuing_ca', 'Spordha Issuing CA', 'spordha-issuing-ca.spordha.test', '44:98:A2:7B:19:32:0C:55', 'RSA-2048', 2048, '2026-11-09 04:30:00', '2031-11-08 04:30:00', 'VALID', NULL, NULL, '88:E2:44:BC:77:AA:90:12:33:DD:55:FF:AA:00:11:44:88:99:33:11:77:88:AA:BC:DE:F0:12:34:56:78:9A:BC', '/pki/issuing-ca/issuing-ca.crt'),

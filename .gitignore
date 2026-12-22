@@ -1,0 +1,20 @@
+# Runtime SQLite databases (never commit)
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# OS & editor files
+.DS_Store
+Thumbs.db

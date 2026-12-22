@@ -5,13 +5,10 @@
 **Case Identity:** Spordha Diagnostics Ltd. (Central Laboratory in Dhaka & 3 Branches: Dhanmondi, Uttara, Mirpur)  
 **Developer:** Md Shabbir Mia  
 **Supervision:** Department of CSE, East West University  
-markdown
-# Spordha Diagnostics Ltd. — Enterprise PKI & Secure Medical Web Portal
+> **⚠️ ACADEMIC SIMULATION NOTICE:** This project is a fictional university cybersecurity simulation (`CSE487`, `.spordha.test`). It is **not** a real medical laboratory, does **not** store real patient data, and must **not** be used for production medical care or real authentication. Public demo login and 1-click role sign-in are **disabled by default**.
 
-## 🌐 Live Website
-https://spordhadiagnosticsltd.site.je
-
-> **Note:**  Viewed on **Microsoft Edge** or **Brave** browser Or Use Incognito Mode.Don't use Google Browser.
+## 🌐 External Demo Link Status
+Any previously published external deployment (e.g., `spordhadiagnosticsltd.site.je`) should remain disabled or restricted until updated with these safeguards.
 ---
 
 ## 📋 Table of Contents
@@ -31,7 +28,7 @@ https://spordhadiagnosticsltd.site.je
 5. [Core Cryptographic & Security Mechanisms](#-core-cryptographic--security-mechanisms)
 6. [Formal Test Case Matrix (TC-01 through TC-16)](#-formal-test-case-matrix)
 7. [Statutory Legal & Ethical Compliance](#-statutory-legal--ethical-compliance)
-8. [Stakeholder Accounts & 1-Click Credentials](#-stakeholder-accounts--1-click-credentials)
+8. [Authentication & Data Safety Posture](#-authentication--data-safety-posture)
 9. [Project Directory Layout](#-project-directory-layout)
 10. [Quick Start & Execution Guide](#-quick-start--execution-guide)
 
@@ -57,7 +54,7 @@ A high-level summary of the comprehensive engineering, design, and cryptographic
 
 2. **Full-Stack Zero-Dependency Architecture:**
    - **Backend:** Pure PHP 8.x with native OpenSSL extensions and PDO database abstraction.
-   - **Database:** Universal dual-engine support. Zero-configuration SQLite (`database/spordha.db`) with automatic self-seeding on first run, plus an enterprise MySQL/MariaDB production schema (`database/schema.sql`).
+   - **Database:** Universal dual-engine support. Auto-seeded synthetic SQLite database generated at runtime outside the repository tree (OS temp directory, overridable via `SQLITE_PATH`), plus a synthetic-only MySQL/MariaDB schema (`database/schema.sql`) with locked placeholder credentials. No SQLite `.db` binary is committed to the repository.
    - **Frontend:** Vanilla JavaScript (ES6+) with zero bloated third-party dependencies, featuring asynchronous AJAX endpoints, real-time SHA-256 calculation via Web Crypto API, dynamic CRL revocation toggles, and live tamper simulation.
 
 3. **Two-Tier Certificate Authority Hierarchy (Requirement R4):**
@@ -187,8 +184,8 @@ Highlights the three central pillars of Track 2: Two-Tier CA trust hierarchy, TL
 
 ### 2. Unified Authentication & Role Matrix
 
-#### 2.1 Secure Sign-In & 1-Click Role Switcher
-Features bulletproof session management, CSRF tokens, SHA-256 password hashing, and convenient **One-Click Persona Sign-In Buttons** for evaluators to switch between Patient, Doctor, Pathologist, Technician, Branch Staff, and PKI Administrator.
+#### 2.1 Sign-In Portal (Locked in Public Mode)
+The repository historically included a 1-click role switcher for classroom evaluation; **both 1-click login and all default/fallback passwords have been removed**. Public sign-in and account registration are disabled by default unless explicitly enabled via server-side environment variables (`SPORDHA_ENABLE_LOGIN=true` and `SPORDHA_ADMIN_PASSWORD`).
 
 <p align="center">
   <img src="readme image/03_login_role_matrix.png" alt="Secure Sign-In & Role Matrix" width="900">
@@ -446,21 +443,14 @@ The system architecture was designed in strict alignment with Bangladeshi jurisp
 
 ---
 
-## 👥 Stakeholder Accounts & 1-Click Credentials
+## 🔐 Authentication & Data Safety Posture
 
-The login portal includes **1-Click Quick Role Sign-In buttons** for instant evaluation without typing:
-
-| Persona / Role | Name | Email / Identifier | Password | Access Privileges |
-| :--- | :--- | :--- | :--- | :--- |
-| **Patient** | Tanvir Ahmed | `patient@spordha.test` | `Patient@123` | Personal health records, signed report download, requisition tracking |
-| **Patient** | Fahim Ahmed | `fahim.ahmed@spordha.test` | `Fahim@123` | Corporate patient portal access, test result history |
-| **Referring Doctor** | Dr. Rezaul Karim | `doctor.karim@spordha.test` | `Doctor@123` | Referred patient consultations, clinical findings review, report verification |
-| **Pathologist** | Dr. Nazmul Huda | `pathologist@spordha.test` | `Patho@123` | Specimen review, RSA digital signature approval, tamper lab |
-| **Lab Technician** | Sabbir Hasan | `tech@spordha.test` | `Tech@123` | Specimen accessioning, diagnostic entry queue, sample registration |
-| **Branch Staff** | Tahmina Chowdhury | `branch.uttara@spordha.test` | `Branch@123` | Satellite branch mTLS upload console, requisition transmissions |
-| **PKI Administrator** | Md Shabbir Mia | `it-admin@spordha.test` | `12345` | Full SOC console: CA hierarchy, CRL revocation, AI incident audit |
-
-*(All accounts also accept `Spordha@2026` or `password123` for convenience; the PKI Administrator also accepts `Admin@123` and `12345`.)*
+- **Public Demo Login Disabled:** One-click role login (`?quick_role=...`), pre-filled credentials, and all hardcoded/fallback passwords have been removed. Both `login.php` and `register.php` are disabled by default in public simulation mode.
+- **Synthetic-Only Database Verification:** The previously tracked `database/spordha.db` file was inspected and verified to contain only fictional/synthetic CSE487 sample records (reserved `.spordha.test` addresses, placeholder phones/IDs, no real patient data, and no private keys). It has been **deleted from the repository** and added to `.gitignore`.
+- **Runtime Ephemeral Seeding:** On startup, the app automatically seeds a fresh synthetic SQLite database in the OS temp directory (with locked non-usable random hashes for all user rows).
+- **Protected Admin Endpoints:** State-changing API endpoints (`api/revoke_cert.php`, `api/incident_action.php`) require `POST`, an authenticated `pki_admin` session, and CSRF/same-origin verification.
+- **Optional Local Testing:** Copy `.env.example` to your local environment and set `SPORDHA_ENABLE_LOGIN=true` and a strong `SPORDHA_ADMIN_PASSWORD` to test authenticated administrator workflows locally. Do not reuse personal passwords or commit `.env` files.
+- **Git History Cleanup Note (for GitHub Remote):** To purge historical copies of `database/spordha.db` from an external Git repository's past commits, run `git filter-repo --path database/spordha.db --invert-paths` on a fresh mirror clone and force-push.
 
 ---
 
@@ -471,8 +461,7 @@ SPORDHA DIAGNOSTICS LTD Website/
 ├── config/
 │   └── database.php                    # Database connection (auto-seeding SQLite + MySQL toggle)
 ├── database/
-│   ├── schema.sql                      # Production MySQL / MariaDB schema and seed data
-│   └── spordha.db                      # Auto-seeded SQLite database (zero-configuration)
+│   └── schema.sql                      # Synthetic-only MySQL/MariaDB schema (no tracked .db file)
 ├── includes/
 │   ├── auth.php                        # Session auth, RBAC enforcement, CSRF tokens
 │   ├── functions.php                   # SHA-256 digests, RSA signatures, tamper checks, expiry alerts
@@ -536,7 +525,7 @@ Then navigate to `http://127.0.0.1:8080` in your web browser.
 3. Open `http://localhost/spordha` in your browser.
 
 > [!NOTE]
-> The database works immediately out-of-the-box with zero setup using the SQLite database `database/spordha.db`. If you prefer MySQL, simply import `database/schema.sql` into phpMyAdmin and switch `define('DB_DRIVER', 'mysql');` in `config/database.php`.
+> No SQLite database binary is tracked in this repository. At runtime, `config/database.php` auto-seeds a synthetic-only SQLite database in the OS temp directory (or the path set in `SQLITE_PATH`). If you prefer MySQL, import the synthetic `database/schema.sql` and switch `define('DB_DRIVER', 'mysql');` in `config/database.php`.
 
 ---
 
