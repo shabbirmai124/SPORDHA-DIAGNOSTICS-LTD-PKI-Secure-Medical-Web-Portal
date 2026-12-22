@@ -7,9 +7,7 @@
 **Supervision:** Department of CSE, East West University  
 > **⚠️ ACADEMIC SIMULATION NOTICE:** This project is a fictional university cybersecurity simulation (`CSE487`, `.spordha.test`). It is **not** a real medical laboratory, does **not** store real patient data, and must **not** be used for production medical care or real authentication. Public demo login and 1-click role sign-in are **disabled by default**.
 
-## 🌐 External Demo Link Status
-Any previously published external deployment (e.g., `spordhadiagnosticsltd.site.je`) should remain disabled or restricted until updated with these safeguards.
----
+
 
 ## 📋 Table of Contents
 1. [Executive Summary & Academic Context](#-executive-summary--academic-context)
